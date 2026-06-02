@@ -206,6 +206,12 @@ formulaire.addEventListener("submit", (event) => {
     if (isNom && isEmail && isDomaine && isRadio && isPassions && isPresentation) {
         alert("Formulaire validé avec succès !");
         formulaire.reset();
+        //Sélectionne tous les éléments qui ont la classe is-valid OU is-invalid.
+        document.querySelectorAll(".is-valid, .is-invalid").forEach(el => {
+            el.classList.remove("is-valid", "is-invalid");
+        });
+        compteurPassions.textContent = 0;
+        compteur.textContent = "255 caractères restants";
     }
 
 });
