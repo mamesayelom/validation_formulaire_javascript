@@ -39,3 +39,30 @@ body{
 input, select, textarea {
     transition: all 0.2s ease-in-out;
 }
+
+.profil-card{
+    border-radius: 15px;
+    padding: 20px;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid #6C5CE7;
+}
+
+.profil-card h3{
+    color: #6C5CE7;
+    margin-bottom: 15px;
+}
+
+.profil-item{
+    margin-bottom: 10px;
+}
+
+.badge-passion{
+    background: #6C5CE7;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 20px;
+    margin-right: 5px;
+    display: inline-block;
+    margin-bottom: 5px;
+}

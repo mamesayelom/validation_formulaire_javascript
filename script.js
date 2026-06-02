@@ -8,6 +8,7 @@ const presentation = document.getElementById("presentation");
 
 const compteur = document.getElementById("compteur");
 const compteurPassions = document.getElementById("compteurPassions");
+const profilContainer = document.getElementById("profilContainer");
 
 
 // -------------------------
@@ -204,7 +205,7 @@ formulaire.addEventListener("submit", (event) => {
     const isPresentation = validatePresentation();
 
     if (isNom && isEmail && isDomaine && isRadio && isPassions && isPresentation) {
-        alert("Formulaire validé avec succès !");
+        afficherProfil();
         formulaire.reset();
         //Sélectionne tous les éléments qui ont la classe is-valid OU is-invalid.
         document.querySelectorAll(".is-valid, .is-invalid").forEach(el => {
@@ -215,4 +216,66 @@ formulaire.addEventListener("submit", (event) => {
     }
 
 });
+
+function afficherProfil() {
+
+    const nomValue = nom.value.trim();
+    const emailValue = email.value.trim();
+    const domaineValue = domaine.value;
+
+    const rythmeValue = document.querySelector('input[name="rythme"]:checked').value;
+
+    const passionsChoisies = [];
+
+    passions.forEach(passion => {
+
+        if (passion.checked) {
+
+            passionsChoisies.push(
+                passion.nextElementSibling.textContent.trim()
+            );
+
+        }
+
+    });
+
+    const presentationValue = presentation.value.trim();
+
+    profilContainer.innerHTML = `
+        <div class="profil-card">
+
+            <h3>Profil créé avec succès</h3>
+
+            <div class="profil-item">
+                <strong>Nom :</strong> ${nomValue}
+            </div>
+
+            <div class="profil-item">
+                <strong>Email :</strong> ${emailValue}
+            </div>
+
+            <div class="profil-item">
+                <strong>Domaine :</strong> ${domaineValue}
+            </div>
+
+            <div class="profil-item">
+                <strong>Rythme :</strong> ${rythmeValue}
+            </div>
+
+            <div class="profil-item">
+                <strong>Passions :</strong><br>
+
+                ${passionsChoisies.map(p =>
+                    `<span class="badge-passion">${p}</span>`
+                ).join("")}
+            </div>
+
+            <div class="profil-item">
+                <strong>Présentation :</strong><br>
+                ${presentationValue}
+            </div>
+
+        </div>
+    `;
+}
 
