@@ -1,0 +1,41 @@
+body{
+    background:#f4f3ff;
+}
+
+.text-violet{
+    color:#6C5CE7;
+}
+
+.bg-violet{
+    background:#6C5CE7;
+}
+
+.btn-violet{
+    background:#6C5CE7;
+    color:white;
+}
+
+.btn-violet:hover{
+    background:#5b4ddb;
+    color:white;
+}
+
+.error-message{
+    color:red;
+    display:block;
+    margin-top:5px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.is-valid{
+    border:2px solid #28a745 !important;
+}
+
+.is-invalid{
+    border:2px solid #dc3545 !important;
+}
+
+input, select, textarea {
+    transition: all 0.2s ease-in-out;
+}
